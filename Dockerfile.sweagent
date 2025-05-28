@@ -1,0 +1,17 @@
+FROM python:3.11-slim
+
+# Optional: system dependencies
+RUN apt-get update && apt-get install -y git curl && apt-get clean
+
+# Install SWE-agent dependencies
+WORKDIR /app
+#COPY /sweagent/api/requirements.txt requirements.txt
+#RUN pip install -r requirements.txt
+RUN pip install boto3
+
+COPY . /app
+RUN pip install --upgrade pip
+RUN pip install -e .
+
+# Entry point not needed, handled in Modal
+
